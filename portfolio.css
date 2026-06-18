@@ -1,0 +1,249 @@
+:root {
+  --bg-main: #f4f7f4;       
+  --panel-bg: #ffffff;     
+  --mint-dark: #1e352f;     
+  --mint-accent: #a3e2c9;   
+  --accent-brick: #b85042;  
+  --bg-beige: #f9f6f0;      
+  --soft-yellow: #fcebb6;   
+  --text-main: #2c3e35;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  scroll-behavior: smooth;
+}
+
+.navbar {
+  background-color: var(--mint-dark);
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  animation: slideDown 0.6s ease-out;
+}
+
+.navbar .logo {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.navbar nav a {
+  color: #ffffff;
+  text-decoration: none;
+  margin-left: 25px;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.navbar nav a:hover {
+  color: var(--mint-accent);
+}
+
+.intro-section {
+  padding: 80px 8%;
+  background-color: var(--bg-beige);
+  border-bottom: 1px solid #e2ded5;
+}
+
+.intro-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.intro-image img {
+  width: 320px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 1s ease-out;
+}
+
+.intro-text {
+  max-width: 600px;
+}
+
+.intro-text h1 {
+  color: var(--accent-brick);
+  font-size: 48px;
+  margin: 0 0 15px 0;
+  animation: fadeIn 1.2s ease-out;
+}
+
+.intro-text p {
+  font-size: 22px;
+  margin: 0;
+  color: var(--mint-dark);
+  line-height: 1.4;
+  animation: fadeIn 1.5s ease-out;
+}
+
+.portfolio-container {
+  padding: 80px 8%;
+}
+
+.section-title {
+  text-align: center;
+  color: var(--mint-dark);
+  font-size: 28px;
+  margin-bottom: 50px;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.project-card {
+  background-color: var(--panel-bg);
+  border: 1px solid #e0ebd5;
+  border-radius: 12px;
+  padding: 40px 30px;
+  text-align: justify;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(30, 53, 47, 0.1);
+  border-color: var(--accent-brick);
+}
+
+.card-icon {
+  font-size: 45px;
+  margin-bottom: 20px;
+  text-align: center;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .card-icon {
+  transform: rotate(360deg);
+}
+
+.project-card h3 {
+  color: var(--accent-brick);
+  font-size: 22px;
+  margin: 0 0 15px 0;
+  text-align: center;
+}
+
+.project-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+  color: #4a5d55;
+}
+
+.stack-section {
+  padding: 80px 8%;
+  background-color: #ffffff;
+  border-top: 1px solid #e0ebd5;
+}
+
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.stack-item {
+  background-color: var(--bg-main);
+  color: var(--mint-dark);
+  padding: 20px;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 18px;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  cursor: default;
+}
+
+.stack-item:hover {
+  transform: scale(1.05);
+  background-color: var(--soft-yellow);
+  color: var(--mint-dark);
+}
+
+.stack-item i {
+  margin-right: 10px;
+}
+
+.footer {
+  background-color: var(--mint-dark);
+  color: #ffffff;
+  text-align: center;
+  padding: 50px 20px;
+  margin-top: 50px;
+}
+
+.footer a {
+  color: var(--mint-accent);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.social-links {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.social-links a {
+  color: #ffffff;
+  font-size: 30px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-links a:hover {
+  color: var(--accent-brick);
+  transform: translateY(-5px) scale(1.1);
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: revealIn 0.8s ease-out forwards;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes revealIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .intro-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
